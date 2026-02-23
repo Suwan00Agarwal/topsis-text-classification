@@ -5,6 +5,8 @@ import time
 from sklearn.datasets import fetch_20newsgroups
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 from transformers import pipeline
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 # ----------------------------
 # 1. Load Dataset
@@ -144,3 +146,54 @@ print(df)
 df.to_csv("topsis_results.csv", index=False)
 
 print("\nTOPSIS results saved to topsis_results.csv")
+
+# ----------------------------
+# 6. Generate Graphs
+# ----------------------------
+
+# Bar plot for Accuracy
+plt.figure(figsize=(8,5))
+sns.barplot(x="Model", y="Accuracy", data=df)
+plt.title("Model Accuracy Comparison")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig("accuracy_plot.png")
+plt.close()
+
+# Bar plot for TOPSIS Score
+plt.figure(figsize=(8,5))
+sns.barplot(x="Model", y="TOPSIS Score", data=df)
+plt.title("TOPSIS Ranking Score")
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig("topsis_score_plot.png")
+plt.close()
+
+print("Graphs saved as accuracy_plot.png and topsis_score_plot.png")
+
+# ----------------------------
+# 7. Create Workflow Diagram
+# ----------------------------
+
+plt.figure(figsize=(10,6))
+
+steps = [
+    "Load Dataset",
+    "Load 5 HF Models",
+    "Evaluate Models",
+    "Generate Metrics",
+    "Apply TOPSIS",
+    "Rank Models"
+]
+
+for i, step in enumerate(steps):
+    plt.text(0.5, 0.9 - i*0.12, step, 
+             ha='center', 
+             bbox=dict(boxstyle="round", facecolor="lightblue"))
+
+plt.axis('off')
+plt.title("Project Workflow Diagram")
+plt.savefig("workflow.png")
+plt.close()
+
+print("Workflow diagram saved as workflow.png")
